@@ -1,0 +1,3 @@
+{
+  "extends": "@obscura/config/tsconfig.base.json"
+}
