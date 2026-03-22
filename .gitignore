@@ -49,3 +49,8 @@ coverage
 .cache
 tmp
 temp
+
+# Claude
+CLAUDE.md
+.claude/
+.next

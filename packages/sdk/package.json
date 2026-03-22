@@ -1,0 +1,38 @@
+{
+  "name": "@obscura/pay",
+  "version": "0.1.0",
+  "description": "Private payments SDK for Solana — powered by MagicBlock Ephemeral Rollups",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "check-types": "tsc --noEmit",
+    "test": "bun test tests/unit.test.ts",
+    "test:integration": "bun test tests/integration.test.ts --timeout 120000"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@magicblock-labs/ephemeral-rollups-sdk": "^0.10.0",
+    "@magicblock-labs/gum-sdk": "^3.0.8",
+    "@solana/spl-token": "^0.4.13",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "tweetnacl": "^1.0.3",
+    "typescript": "^5"
+  }
+}
