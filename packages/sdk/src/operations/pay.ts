@@ -295,7 +295,14 @@ export async function payPrivately(ctx: PayContext): Promise<PaymentResult> {
       connection: ephemeralConnection,
       isEphemeral: true,
       callback: async (signature: string) => {
-        await GetCommitmentSignature(signature, ephemeralConnection);
+        for (let attempt = 0; attempt < 10; attempt++) {
+          try {
+            await GetCommitmentSignature(signature, ephemeralConnection);
+            break;
+          } catch {
+            await new Promise((r) => setTimeout(r, 1000));
+          }
+        }
         await new Promise((r) => setTimeout(r, 1000));
       },
     },
